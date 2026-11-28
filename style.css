@@ -836,3 +836,181 @@ section{padding:var(--section) 0}
    У нас цифры в пропорциональном PT Sans Narrow и «пляшут» в колонке. */
 table,.rate-num,.price-card td:last-child,.hero-meta,.pay-note{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 /* ═══ конец блока v3 ═══ */
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Оплата тарифа с сайта — 29.11.2026.
+   Поток: «Оплатить» в строке тарифа → панель поверх страницы → MAX/Telegram →
+   бот открывается на экране оплаты выбранного пакета. Ниже только новые
+   блоки: таблица получила колонку кнопки, под ценами появился блок «Как
+   проходит оплата», панель — <dialog> (нативный фокус-трап и Esc).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Колонка «Оплата» в таблице пакетов ──────────────────────────── */
+.packs th.pack-buy-th,.packs tbody td.pack-buy{width:156px;text-align:right}
+.packs tbody td.pack-buy{padding-left:4px}
+.packs tbody td.pack-credits{text-align:right;white-space:nowrap;font-family:var(--mono);font-size:14px;letter-spacing:.01em;color:var(--ink-2)}
+.packs th.pack-credits-th{white-space:nowrap}
+.pack-row{cursor:pointer}
+.pack-row .btn--buy{cursor:pointer}
+
+/* Кнопка в строке: обычная — тихая, у популярного пакета — акцент.
+   Семь тёмных пилюль в ведомости читались бы как семь главных кнопок. */
+.packs .btn--buy{
+  padding:10px 14px;font-size:10.5px;letter-spacing:.08em;gap:7px;
+  background:var(--paper-2);color:var(--ink);border-color:var(--ink);box-shadow:none;
+}
+.packs .btn--buy:hover{background:var(--ochre-soft);color:var(--ink);box-shadow:3px 3px 0 rgba(35,33,29,.14)}
+.packs .btn--buy .ico{width:15px;height:15px}
+.packs .btn--primary.btn--buy{
+  background:var(--terracotta-deep);border-color:#8E3C21;color:#fff;
+  box-shadow:3px 3px 0 rgba(35,33,29,.18);
+}
+.packs .btn--primary.btn--buy:hover{background:#8E3C21;color:#fff}
+
+/* ── 2. «Как проходит оплата» — три шага под таблицей ───────────────── */
+.howpay{
+  margin-top:18px;padding:24px 26px 22px;
+  background:var(--paper-2);border:1.5px solid var(--ink);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-2);
+}
+.howpay h3{
+  margin:0 0 18px;font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;
+  letter-spacing:var(--track-caps);text-transform:uppercase;
+}
+.howpay-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.howpay-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;margin:0}
+.howpay-n{
+  width:34px;height:34px;display:grid;place-items:center;
+  background:var(--paper-deep);border:1.5px solid var(--ink);border-radius:50%;
+  font-family:var(--mono);font-size:13px;font-weight:700;
+}
+.howpay-steps b{
+  display:block;margin:0 0 4px;
+  font-family:var(--display);font-weight:700;font-size:19px;line-height:1.15;
+  letter-spacing:.03em;text-transform:uppercase;
+}
+.howpay-steps p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.howpay-note{
+  margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line-soft);
+  font-size:14.5px;line-height:1.5;color:var(--ink-3);max-width:var(--measure-wide);
+}
+@media (max-width:960px){
+  .howpay-steps{grid-template-columns:1fr;gap:14px}
+}
+
+/* ── 3. Панель выбора мессенджера ─────────────────────────────────────
+   Нативный <dialog>: showModal() держит фокус внутри, Esc закрывает сам,
+   ::backdrop — затемнение поверх сайта. */
+html.buy-open{overflow:hidden}
+/* В старых браузерах без поддержки <dialog> элемент иначе показался бы
+   внизу страницы блоком; атрибут open выставляет только JS. */
+.buy-modal:not([open]){display:none}
+.buy-modal{
+  /* position/inset/margin задаём явно: общее правило body>*{position:relative}
+     перебивает position:fixed из стилей браузера, и <dialog> уезжает в конец
+     документа вместо центра экрана (поймано проверкой 29.11.2026). */
+  position:fixed;inset:0;margin:auto;height:fit-content;
+  width:min(600px,calc(100% - 32px));max-width:600px;max-height:min(88vh,780px);
+  padding:0;color:var(--ink);background:var(--paper-2);
+  border:1.5px solid var(--ink);border-radius:var(--r-lg);
+  box-shadow:10px 10px 0 rgba(35,33,29,.30);overflow:auto;overscroll-behavior:contain;
+}
+.buy-modal::backdrop{background:rgba(35,33,29,.58);backdrop-filter:blur(2px)}
+.buy-modal[open]{animation:buy-pop .3s var(--ease)}
+@keyframes buy-pop{
+  from{opacity:0;transform:translateY(16px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+.buy-modal__box{position:relative;padding:28px 30px 26px}
+.buy-modal__close{
+  position:absolute;top:12px;right:12px;width:42px;height:42px;
+  display:grid;place-items:center;color:var(--ink);background:var(--paper);
+  border:1.5px solid var(--ink);border-radius:var(--r-pill);cursor:pointer;
+  transition:background .3s var(--ease),transform .3s var(--ease);
+}
+.buy-modal__close:hover{background:var(--ochre-soft);transform:rotate(90deg)}
+.buy-modal__close .ico{width:18px;height:18px}
+.buy-modal__kicker{
+  margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.buy-modal__title{
+  margin:0 26px 12px 0;font-family:var(--display);font-weight:700;
+  font-size:clamp(28px,4vw,38px);line-height:1.04;letter-spacing:var(--track-caps);
+  text-transform:uppercase;
+}
+.buy-modal__sum{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 10px;margin:0 0 16px;
+  font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.02em;
+}
+.buy-modal__sum b{font-size:34px;line-height:1;color:var(--terracotta-deep)}
+.buy-modal__arrow{font-family:var(--mono);font-size:18px;color:var(--ink-3)}
+.buy-modal__bonus{
+  padding:4px 9px;background:var(--terracotta-soft);border-radius:var(--r-pill);
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink);
+}
+.buy-modal__lead{margin:0 0 18px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.buy-modal__bots{display:grid;gap:12px;margin:0 0 16px}
+.buy-modal__bot{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;
+  background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);
+  color:var(--ink);text-decoration:none;box-shadow:var(--shadow-2);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s var(--ease);
+}
+.buy-modal__bot:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-3);color:var(--ink);text-decoration:none}
+.buy-modal__bot--max{background:var(--terracotta-deep);border-color:#8E3C21;color:#fff}
+.buy-modal__bot--max:hover{background:#8E3C21;color:#fff}
+.buy-modal__mark{
+  width:46px;height:46px;flex:none;display:grid;place-items:center;
+  border:1.5px solid currentColor;border-radius:var(--r-sm);
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;
+}
+.buy-modal__bot--max .buy-modal__mark{background:rgba(255,255,255,.14)}
+.buy-modal__mark--tg{border-color:var(--ink);background:var(--sage-soft)}
+.buy-modal__bot-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.buy-modal__bot-txt b{
+  font-family:var(--display);font-weight:700;font-size:19px;line-height:1.1;
+  letter-spacing:.03em;text-transform:uppercase;
+}
+.buy-modal__bot-txt small{font-size:13px;line-height:1.35;opacity:.82}
+.buy-modal__bot .ico{margin-left:auto;width:20px;height:20px}
+.buy-modal__bot:hover .ico--arrow{animation:nudge .5s var(--ease)}
+.buy-modal__note{margin:0;font-size:14px;line-height:1.5;color:var(--ink-3)}
+
+/* ── 4. Телефон ─────────────────────────────────────────────────────── */
+@media (max-width:640px){
+  /* Таблица превращается в карточки (как и раньше), но теперь у каждой
+     есть своя кнопка: имя + цена в первой строке, кредиты, кнопка ниже. */
+  .packs tbody td.pack-name{grid-column:1;grid-row:1}
+  .packs tbody td.pack-price{
+    grid-column:2;grid-row:1;text-align:right;white-space:nowrap;
+    font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:.02em;color:var(--ink);
+  }
+  .packs tbody td.pack-credits{
+    grid-column:1 / -1;grid-row:2;margin-top:2px;padding:0;text-align:left;
+    white-space:normal;font-family:var(--mono);font-size:12px;line-height:1.45;color:var(--ink-3);
+  }
+  .packs tbody td.pack-buy{
+    grid-column:1 / -1;grid-row:3;margin-top:9px;padding:0;text-align:left;max-width:none;width:auto;
+  }
+  .packs tbody td.pack-buy .btn--buy{width:100%;padding:12px 14px;font-size:11px}
+  .packs tbody td.pack-buy .btn--buy .ico{width:16px;height:16px}
+
+  .buy-modal{width:calc(100% - 20px);max-height:90vh;border-radius:20px}
+  .buy-modal__box{padding:22px 18px 20px}
+  .buy-modal__title{font-size:clamp(25px,7vw,31px);margin-right:22px}
+  .buy-modal__sum{font-size:19px}
+  .buy-modal__sum b{font-size:28px}
+  .buy-modal__bot{padding:12px 12px;gap:11px}
+  .buy-modal__mark{width:40px;height:40px}
+  .buy-modal__bot-txt b{font-size:17px}
+  .buy-modal__bot-txt small{font-size:12px}
+  .buy-modal__close{top:8px;right:8px;width:38px;height:38px}
+}
+
+/* На печати кнопки и панель не нужны — остаётся ведомость цен. */
+@media print{
+  .packs th.pack-buy-th,.packs tbody td.pack-buy,.buy-modal{display:none !important}
+}
+/* ═══ конец блока «Оплата тарифа» ═══ */
