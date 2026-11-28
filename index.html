@@ -7,7 +7,7 @@
 <meta name="description" content="СтудПомощник — бот в мессенджерах MAX и Telegram для студентов: презентация .pptx к защите, документ Word .docx, разбор учебника до 300 страниц, задача по фото, конспект главы. Первые 30 кредитов бесплатно, пакеты от 10 ₽.">
 <meta name="theme-color" content="#F4EEE2">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261127v3">
+<link rel="stylesheet" href="style.css?v=20261129">
 <meta property="og:type" content="website">
 <meta property="og:title" content="СтудПомощник — бот, который разбирает учёбу в MAX и Telegram">
 <meta property="og:description" content="Презентация к защите, документ Word, разбор учебника и задача по фото — в одном чате: MAX или Telegram. 30 кредитов на старте.">
@@ -332,26 +332,85 @@
       <div class="sec-num"><b>03</b>Тарифы</div>
       <div>
         <h2>Чем больше пакет, тем дешевле кредит</h2>
-        <p class="sec-deck">Семь пакетов от 10 до 499 ₽. Кредиты складываются и не сгорают.</p>
+        <p class="sec-deck">Семь пакетов от 10 до 499 ₽. Выберите пакет — откроется панель, откуда можно перейти в MAX или Telegram и оплатить его в боте.</p>
       </div>
     </div>
 
     <div class="price-card" data-reveal>
       <table class="packs" role="table">
-        <caption>Пакеты кредитов · цены и бонусы</caption>
+        <caption>Пакеты кредитов · нажмите «Оплатить», чтобы перейти к оплате в боте</caption>
         <thead>
-          <tr role="row"><th scope="col" role="columnheader">Пакет</th><th scope="col" role="columnheader">Цена</th><th scope="col" role="columnheader">Начисляется</th></tr>
+          <tr role="row">
+            <th scope="col" role="columnheader" class="pack-name-th">Пакет</th>
+            <th scope="col" role="columnheader" class="pack-price-th">Цена</th>
+            <th scope="col" role="columnheader" class="pack-credits-th">Начисляется</th>
+            <th scope="col" role="columnheader" class="pack-buy-th">Оплата</th>
+          </tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row"><td role="cell">Знакомство</td><td role="cell">10 ₽</td><td role="cell">10 кредитов</td></tr>
-          <tr role="row"><td role="cell">Пробный</td><td role="cell">20 ₽</td><td role="cell">21 кредит · бонус 5 %</td></tr>
-          <tr role="row"><td role="cell">Старт</td><td role="cell">50 ₽</td><td role="cell">55 кредитов · бонус 10 %</td></tr>
-          <tr class="is-popular" role="row"><td role="cell">Студент<span class="badge">чаще берут</span></td><td role="cell">100 ₽</td><td role="cell">115 кредитов · бонус 15 %</td></tr>
-          <tr role="row"><td role="cell">Сессия</td><td role="cell">199 ₽</td><td role="cell">240 кредитов · бонус 20 %</td></tr>
-          <tr role="row"><td role="cell">Супер</td><td role="cell">299 ₽</td><td role="cell">375 кредитов · бонус 25 %</td></tr>
-          <tr role="row"><td role="cell">Максимум</td><td role="cell">499 ₽</td><td role="cell">650 кредитов · бонус 30 %</td></tr>
+          <tr role="row" class="pack-row" data-pkg="p10" data-title="Знакомство" data-price="10 ₽" data-credits="10 кредитов" data-bonus="">
+            <td role="cell" class="pack-name">Знакомство</td>
+            <td role="cell" class="pack-price">10 ₽</td>
+            <td role="cell" class="pack-credits">10 кредитов</td>
+            <td role="cell" class="pack-buy"><a class="btn btn--buy" href="https://max.ru/id560703696513_1_bot" aria-haspopup="dialog">Оплатить<svg class="ico ico--arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 12h16.4M14 6l6 6-6 6"/></svg></a></td>
+          </tr>
+          <tr role="row" class="pack-row" data-pkg="p20" data-title="Пробный" data-price="20 ₽" data-credits="21 кредит" data-bonus="бонус 5 %">
+            <td role="cell" class="pack-name">Пробный</td>
+            <td role="cell" class="pack-price">20 ₽</td>
+            <td role="cell" class="pack-credits">21 кредит · бонус 5 %</td>
+            <td role="cell" class="pack-buy"><a class="btn btn--buy" href="https://max.ru/id560703696513_1_bot" aria-haspopup="dialog">Оплатить<svg class="ico ico--arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 12h16.4M14 6l6 6-6 6"/></svg></a></td>
+          </tr>
+          <tr role="row" class="pack-row" data-pkg="p50" data-title="Старт" data-price="50 ₽" data-credits="55 кредитов" data-bonus="бонус 10 %">
+            <td role="cell" class="pack-name">Старт</td>
+            <td role="cell" class="pack-price">50 ₽</td>
+            <td role="cell" class="pack-credits">55 кредитов · бонус 10 %</td>
+            <td role="cell" class="pack-buy"><a class="btn btn--buy" href="https://max.ru/id560703696513_1_bot" aria-haspopup="dialog">Оплатить<svg class="ico ico--arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 12h16.4M14 6l6 6-6 6"/></svg></a></td>
+          </tr>
+          <tr class="is-popular pack-row" role="row" data-pkg="p100" data-title="Студент" data-price="100 ₽" data-credits="115 кредитов" data-bonus="бонус 15 %">
+            <td role="cell" class="pack-name">Студент<span class="badge">чаще берут</span></td>
+            <td role="cell" class="pack-price">100 ₽</td>
+            <td role="cell" class="pack-credits">115 кредитов · бонус 15 %</td>
+            <td role="cell" class="pack-buy"><a class="btn btn--primary btn--buy" href="https://max.ru/id560703696513_1_bot" aria-haspopup="dialog">Оплатить<svg class="ico ico--arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 12h16.4M14 6l6 6-6 6"/></svg></a></td>
+          </tr>
+          <tr role="row" class="pack-row" data-pkg="p199" data-title="Сессия" data-price="199 ₽" data-credits="240 кредитов" data-bonus="бонус 20 %">
+            <td role="cell" class="pack-name">Сессия</td>
+            <td role="cell" class="pack-price">199 ₽</td>
+            <td role="cell" class="pack-credits">240 кредитов · бонус 20 %</td>
+            <td role="cell" class="pack-buy"><a class="btn btn--buy" href="https://max.ru/id560703696513_1_bot" aria-haspopup="dialog">Оплатить<svg class="ico ico--arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 12h16.4M14 6l6 6-6 6"/></svg></a></td>
+          </tr>
+          <tr role="row" class="pack-row" data-pkg="p299" data-title="Супер" data-price="299 ₽" data-credits="375 кредитов" data-bonus="бонус 25 %">
+            <td role="cell" class="pack-name">Супер</td>
+            <td role="cell" class="pack-price">299 ₽</td>
+            <td role="cell" class="pack-credits">375 кредитов · бонус 25 %</td>
+            <td role="cell" class="pack-buy"><a class="btn btn--buy" href="https://max.ru/id560703696513_1_bot" aria-haspopup="dialog">Оплатить<svg class="ico ico--arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 12h16.4M14 6l6 6-6 6"/></svg></a></td>
+          </tr>
+          <tr role="row" class="pack-row" data-pkg="p499" data-title="Максимум" data-price="499 ₽" data-credits="650 кредитов" data-bonus="бонус 30 %">
+            <td role="cell" class="pack-name">Максимум</td>
+            <td role="cell" class="pack-price">499 ₽</td>
+            <td role="cell" class="pack-credits">650 кредитов · бонус 30 %</td>
+            <td role="cell" class="pack-buy"><a class="btn btn--buy" href="https://max.ru/id560703696513_1_bot" aria-haspopup="dialog">Оплатить<svg class="ico ico--arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 12h16.4M14 6l6 6-6 6"/></svg></a></td>
+          </tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="howpay" data-reveal>
+      <h3>Как проходит оплата</h3>
+      <ol class="howpay-steps">
+        <li>
+          <span class="howpay-n" aria-hidden="true">1</span>
+          <div><b>Выберите пакет</b><p>Нажмите «Оплатить» в строке тарифа — поверх страницы откроется панель с выбором мессенджера.</p></div>
+        </li>
+        <li>
+          <span class="howpay-n" aria-hidden="true">2</span>
+          <div><b>Откройте бота</b><p>MAX или Telegram — что установлено. Бот откроется сразу на этом тарифе, искать раздел «Тарифы» в чате не нужно.</p></div>
+        </li>
+        <li>
+          <span class="howpay-n" aria-hidden="true">3</span>
+          <div><b>Оплатите в чате</b><p>Кнопка «Оплатить» ведёт на защищённую страницу Т-Банка: СБП или карта. Чек придёт на e-mail, кредиты начислятся сами.</p></div>
+        </li>
+      </ol>
+      <p class="howpay-note">На сайте карту не спрашиваем — платёж проходит в боте. Если кредиты не пришли за минуту, в боте есть кнопка «🔄 Проверить оплату».</p>
     </div>
 
     <div class="rates">
@@ -648,6 +707,36 @@
 
 </main>
 
+<dialog class="buy-modal" id="buy-modal" aria-labelledby="buy-title" aria-describedby="buy-note">
+  <div class="buy-modal__box">
+    <button class="buy-modal__close" type="button" data-buy-close aria-label="Закрыть панель">
+      <svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <p class="buy-modal__kicker">Оплата тарифа</p>
+    <h2 class="buy-modal__title" id="buy-title" data-buy-title>Тариф «Студент»</h2>
+    <p class="buy-modal__sum">
+      <b data-buy-price>100 ₽</b>
+      <span class="buy-modal__arrow" aria-hidden="true">→</span>
+      <span data-buy-credits>115 кредитов</span>
+      <span class="buy-modal__bonus" data-buy-bonus>бонус 15 %</span>
+    </p>
+    <p class="buy-modal__lead">Выберите мессенджер: бот откроется на этом тарифе, останется нажать «Оплатить».</p>
+    <div class="buy-modal__bots">
+      <a class="buy-modal__bot buy-modal__bot--max" href="https://max.ru/id560703696513_1_bot" data-bot="max">
+        <span class="buy-modal__mark" aria-hidden="true">MAX</span>
+        <span class="buy-modal__bot-txt"><b>Открыть в MAX</b><small>Бот в мессенджере MAX</small></span>
+        <svg class="ico ico--arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 12h16.4M14 6l6 6-6 6"/></svg>
+      </a>
+      <a class="buy-modal__bot" href="https://t.me/StudPomoshchnikBot" data-bot="tg">
+        <span class="buy-modal__mark buy-modal__mark--tg" aria-hidden="true">TG</span>
+        <span class="buy-modal__bot-txt"><b>Открыть в Telegram</b><small>Бот @StudPomoshchnikBot</small></span>
+        <svg class="ico ico--arrow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 12h16.4M14 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <p class="buy-modal__note" id="buy-note">Оплата — картой или через СБП на защищённой странице Т-Банка. Чек придёт на e-mail, кредиты начислятся автоматически.</p>
+  </div>
+</dialog>
+
 <script>
 (function () {
   var root = document.documentElement;
@@ -697,10 +786,16 @@
 </script>
 
 <script>
-/* Ссылка-приглашение ?ref=<accountId>: подставляет приглашение в кнопки ботов
-   и показывает баннер под шапкой. Без корректного ?ref= страница работает как раньше.
-   Идемпотентно: повторный запуск не дублирует параметр. */
+/* Меню тарифов: «Оплатить» → панель выбора мессенджера → бот сразу на экране
+   оплаты выбранного пакета. Payload: pay_<пакет>; при заходе по /?ref=<id> —
+   pay_<пакет>_r<id>. Обычные ссылки ботов, как и раньше, получают ref_<id>.
+   Формат совпадает с ботом (lib/startlink.mjs): pay_ — экран оплаты, _r<id> —
+   приглашение. Без JavaScript таблица читается, панель просто не появится. */
 (function () {
+  var BOT = {
+    max: 'https://max.ru/id560703696513_1_bot',
+    tg: 'https://t.me/StudPomoshchnikBot'
+  };
   var ref = '';
   try {
     ref = new URLSearchParams(window.location.search).get('ref') || '';
@@ -708,59 +803,133 @@
     var m = /[?&]ref=([^&#]*)/.exec(window.location.search);
     ref = m ? decodeURIComponent(m[1]) : '';
   }
-  if (!/^\d{1,12}$/.test(ref)) return;
+  if (!/^\d{1,12}$/.test(ref)) ref = '';
 
-  var bots = ['max.ru/id560703696513_1_bot', 't.me/StudPomoshchnikBot'];
-  var startValue = 'ref_' + ref;
-
-  function isBotLink(href) {
-    for (var i = 0; i < bots.length; i++) {
-      if (href.indexOf(bots[i]) !== -1) return true;
-    }
-    return false;
+  function payloadFor(pkg) {
+    if (pkg && /^p\d{1,6}$/.test(String(pkg))) return 'pay_' + pkg + (ref ? '_r' + ref : '');
+    return ref ? 'ref_' + ref : '';
   }
-
-  function withRef(href) {
-    if (!isBotLink(href)) return null;
+  function botHref(platform, payload) {
+    var href = BOT[platform] || '';
+    if (!href || !payload) return href;
     try {
-      var url = new URL(href, window.location.href);
-      url.searchParams.set('start', startValue);
+      var url = new URL(href);
+      url.searchParams.set('start', payload);
       return url.toString();
     } catch (e) {
-      if (/[?&]start=/.test(href)) {
-        return href.replace(/([?&])start=[^&#]*/, '$1start=' + startValue);
-      }
-      return href + (href.indexOf('?') === -1 ? '?' : '&') + 'start=' + startValue;
+      return href + (href.indexOf('?') === -1 ? '?' : '&') + 'start=' + encodeURIComponent(payload);
     }
   }
 
-  var links = document.querySelectorAll('a[href]');
-  for (var i = 0; i < links.length; i++) {
-    var href = links[i].getAttribute('href');
-    var next = withRef(href);
-    if (next && next !== href) links[i].setAttribute('href', next);
+  // 1) Обычные ссылки на ботов: метка приглашения, как раньше.
+  var botLinks = document.querySelectorAll('a[href]');
+  for (var i = 0; i < botLinks.length; i++) {
+    var a = botLinks[i];
+    if (a.hasAttribute('data-bot')) continue; // кнопки панели собираются при открытии
+    var href = a.getAttribute('href') || '';
+    var platform = href.indexOf('max.ru/id560703696513_1_bot') !== -1 ? 'max'
+      : href.indexOf('t.me/StudPomoshchnikBot') !== -1 ? 'tg' : '';
+    if (platform && ref) a.setAttribute('href', botHref(platform, payloadFor('')));
   }
 
-  var banner = document.createElement('div');
-  banner.className = 'ref-banner';
-  banner.setAttribute('role', 'note');
+  // 2) Баннер приглашения (?ref=): без параметра страница выглядит как раньше.
+  if (ref) {
+    var banner = document.createElement('div');
+    banner.className = 'ref-banner';
+    banner.setAttribute('role', 'note');
 
-  var lead = document.createElement('p');
-  lead.className = 'ref-banner__lead';
-  lead.textContent = '🎁 Вас пригласил друг: на старте 65 кредитов вместо 30';
+    var lead = document.createElement('p');
+    lead.className = 'ref-banner__lead';
+    lead.textContent = '🎁 Вас пригласил друг: на старте 65 кредитов вместо 30';
 
-  var hint = document.createElement('p');
-  hint.className = 'ref-banner__hint';
-  hint.textContent = 'Ссылки ниже уже с приглашением — откройте MAX или Telegram.';
+    var hint = document.createElement('p');
+    hint.className = 'ref-banner__hint';
+    hint.textContent = 'Тарифы ниже уже с приглашением — выберите пакет и мессенджер.';
 
-  banner.appendChild(lead);
-  banner.appendChild(hint);
+    banner.appendChild(lead);
+    banner.appendChild(hint);
 
-  var main = document.getElementById('main');
-  if (main) main.insertBefore(banner, main.firstChild);
-  else document.body.insertBefore(banner, document.body.firstChild);
+    var main = document.getElementById('main');
+    if (main) main.insertBefore(banner, main.firstChild);
+    else document.body.insertBefore(banner, document.body.firstChild);
+  }
+
+  // 3) Панель оплаты тарифа.
+  var dlg = document.getElementById('buy-modal');
+  if (!dlg) return;
+  var elTitle = dlg.querySelector('[data-buy-title]');
+  var elPrice = dlg.querySelector('[data-buy-price]');
+  var elCredits = dlg.querySelector('[data-buy-credits]');
+  var elBonus = dlg.querySelector('[data-buy-bonus]');
+  var modalBots = dlg.querySelectorAll('[data-bot]');
+  var lastFocus = null;
+
+  function openBuy(row) {
+    var d = row.dataset || {};
+    if (!d.pkg) return;
+    if (elTitle) elTitle.textContent = 'Тариф «' + (d.title || '') + '»';
+    if (elPrice) elPrice.textContent = d.price || '';
+    if (elCredits) elCredits.textContent = d.credits || '';
+    if (elBonus) {
+      var bonus = String(d.bonus || '').trim();
+      elBonus.textContent = bonus;
+      elBonus.hidden = !bonus;
+    }
+    for (var j = 0; j < modalBots.length; j++) {
+      var sb = modalBots[j];
+      sb.setAttribute('href', botHref(sb.getAttribute('data-bot'), payloadFor(d.pkg)));
+    }
+    lastFocus = document.activeElement;
+    if (typeof dlg.showModal === 'function') {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute('open', '');
+    }
+    document.documentElement.classList.add('buy-open');
+    var first = dlg.querySelector('[data-bot="max"]');
+    if (first && first.focus) {
+      try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
+    }
+  }
+
+  function closeBuy() {
+    if (typeof dlg.close === 'function') dlg.close();
+    else dlg.removeAttribute('open');
+    document.documentElement.classList.remove('buy-open');
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+    }
+  }
+
+  dlg.addEventListener('close', function () {
+    document.documentElement.classList.remove('buy-open');
+  });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) closeBuy(); // клик по затемнению вокруг панели
+  });
+  var closeBtn = dlg.querySelector('[data-buy-close]');
+  if (closeBtn) closeBtn.addEventListener('click', closeBuy);
+
+  var rows = document.querySelectorAll('.pack-row');
+  for (var r = 0; r < rows.length; r++) {
+    (function (row) {
+      row.addEventListener('click', function (e) {
+        // Кнопка в строке — настоящая ссылка на бота: без JS она открывает MAX.
+        // С JS перехватываем клик и показываем панель с оплатой этого пакета.
+        var buy = e.target && e.target.closest ? e.target.closest('.btn--buy') : null;
+        if (buy) {
+          e.preventDefault();
+          openBuy(row);
+          return;
+        }
+        if (e.target && e.target.closest && e.target.closest('a')) return;
+        openBuy(row);
+      });
+    })(rows[r]);
+  }
 })();
 </script>
 
 </body>
 </html>
+
