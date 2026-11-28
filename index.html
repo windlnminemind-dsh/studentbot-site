@@ -910,6 +910,11 @@
   var closeBtn = dlg.querySelector('[data-buy-close]');
   if (closeBtn) closeBtn.addEventListener('click', closeBuy);
 
+  // Уходим в бота — панель закрываем, чтобы при возврате «назад» она не висела.
+  for (var b = 0; b < modalBots.length; b++) {
+    modalBots[b].addEventListener('click', closeBuy);
+  }
+
   var rows = document.querySelectorAll('.pack-row');
   for (var r = 0; r < rows.length; r++) {
     (function (row) {
